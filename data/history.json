@@ -1,0 +1,17 @@
+{
+  "updated_at": "2026-12-18T12:15:00+08:00",
+  "days": [
+    {
+      "date": "2026-12-18",
+      "posts_sent": null,
+      "posts_target": 32,
+      "comments_sent": 56,
+      "comments_limit": 500,
+      "draft_pool_total": 1128,
+      "media_drafts": null,
+      "new_drafts_today": 1,
+      "incidents": "上午链路正常",
+      "notes": "首份全天数据由22:00日报写入，本条为午间快照"
+    }
+  ]
+}
