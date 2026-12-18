@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>运营日报</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f5f6f8;color:#222}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px}
+  h1{font-size:22px;margin:8px 0 4px}
+  .sub{color:#888;font-size:13px;margin-bottom:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+  .card{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .card .num{font-size:26px;font-weight:700}
+  .card .lbl{font-size:12px;color:#888;margin-top:2px}
+  .panel{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:20px}
+  .panel h2{font-size:15px;margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 6px;text-align:left;border-bottom:1px solid #eee}
+  th{color:#888;font-weight:500}
+  .ok{color:#1a9e55}.warn{color:#d97706}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>运营日报</h1>
+  <div class="sub" id="updated">数据加载中…</div>
+  <div class="cards" id="cards"></div>
+  <div class="panel"><h2>发帖量（条/天）</h2><canvas id="postsChart" height="90"></canvas></div>
+  <div class="panel"><h2>评论量（条/天）</h2><canvas id="commentsChart" height="90"></canvas></div>
+  <div class="panel"><h2>草稿池规模</h2><canvas id="poolChart" height="90"></canvas></div>
+  <div class="panel"><h2>每日明细</h2><div style="overflow-x:auto"><table id="detail"><thead><tr><th>日期</th><th>发帖</th><th>评论</th><th>草稿池</th><th>异常</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+<script>
+fetch('data/history.json?ts='+Date.now()).then(r=>r.json()).then(d=>{
+  const days=d.days.slice().sort((a,b)=>a.date<b.date?-1:1);
+  document.getElementById('updated').textContent='更新于 '+d.updated_at;
+  const last=days[days.length-1];
+  const cards=[
+    ['发帖', last.posts_sent==null?'—':last.posts_sent+' / '+last.posts_target],
+    ['评论', last.comments_sent==null?'—':last.comments_sent+' / '+last.comments_limit],
+    ['草稿池', last.draft_pool_total==null?'—':last.draft_pool_total],
+    ['今日新入池', last.new_drafts_today==null?'—':last.new_drafts_today],
+  ];
+  document.getElementById('cards').innerHTML=cards.map(c=>'<div class="card"><div class="num">'+c[1]+'</div><div class="lbl">'+c[0]+'</div></div>').join('');
+  const mk=(id,key)=>{const el=document.getElementById(id);if(el) new Chart(el,{type:'bar',data:{labels:days.map(x=>x.date.slice(5)),datasets:[{data:days.map(x=>x[key]),backgroundColor:'#4f7cff',borderRadius:6}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});};
+  mk('postsChart','posts_sent');mk('commentsChart','comments_sent');mk('poolChart','draft_pool_total');
+  document.querySelector('#detail tbody').innerHTML=days.slice().reverse().map(x=>'<tr><td>'+x.date+'</td><td>'+(x.posts_sent==null?'—':x.posts_sent)+'</td><td>'+(x.comments_sent==null?'—':x.comments_sent)+'</td><td>'+(x.draft_pool_total==null?'—':x.draft_pool_total)+'</td><td>'+(x.incidents||'—')+'</td></tr>').join('');
+}).catch(e=>{document.getElementById('updated').textContent='数据加载失败';});
+</script>
+</body>
+</html>
