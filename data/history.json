@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-18T12:15:00+08:00",
+  "updated_at": "2026-12-18T22:00:00+08:00",
   "days": [
     {
       "date": "2026-12-18",
-      "posts_sent": null,
+      "posts_sent": 27,
       "posts_target": 32,
-      "comments_sent": 56,
+      "comments_sent": 154,
       "comments_limit": 500,
       "draft_pool_total": 1128,
-      "media_drafts": null,
-      "new_drafts_today": 1,
-      "incidents": "上午链路正常",
-      "notes": "首份全天数据由22:00日报写入，本条为午间快照"
+      "media_drafts": 78,
+      "new_drafts_today": 12,
+      "incidents": "9223浏览器多次掉线均由守护自动重建，发送未受影响；上午评论链1876断裂已重建；12:37队列读取空页重试后补齐；16:37一档draft not found已回补；评论1条已删notfound不占名额；无发送失败残留、无风控迹象",
+      "notes": "发帖节奏今日起64档减半为32档；虎扑停发停采；搬运文案新增注明出处口径；每日22:00日报+GitHub报表本日上线；走量收尾至12-25"
     }
   ]
 }
